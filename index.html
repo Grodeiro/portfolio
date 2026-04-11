@@ -113,34 +113,44 @@
           background: rgba(255, 255, 255, 0.06);
         }
       }
-      .stack-icon-shell {
-        width: 4rem;
-        height: 4rem;
+      /* Stack: same cell size + inner slot for every technology (padronizado). */
+      .stack-item {
+        display: flex;
+        width: 5.75rem;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
         flex-shrink: 0;
       }
       @media (min-width: 640px) {
-        .stack-icon-shell {
-          width: 4.25rem;
-          height: 4.25rem;
+        .stack-item {
+          width: 6rem;
         }
       }
-      /* Override Tailwind preflight on img so SVGs keep aspect ratio (no stretch). */
+      .stack-icon-shell {
+        box-sizing: border-box;
+        width: 4rem;
+        height: 4rem;
+        flex-shrink: 0;
+        padding: 0.5rem;
+      }
+      @media (min-width: 640px) {
+        .stack-icon-shell {
+          width: 4.5rem;
+          height: 4.5rem;
+          padding: 0.625rem;
+        }
+      }
       .stack-icon-shell img {
         display: block;
         flex: 0 0 auto;
         width: auto;
         height: auto;
-        max-width: 2.25rem;
-        max-height: 2.25rem;
+        max-width: 100%;
+        max-height: 100%;
         min-width: 0;
         object-fit: contain;
         object-position: center;
-      }
-      @media (min-width: 640px) {
-        .stack-icon-shell img {
-          max-width: 2.5rem;
-          max-height: 2.5rem;
-        }
       }
       #copy-toast {
         position: fixed;
@@ -371,9 +381,9 @@
             <div data-aos="fade-up" data-aos-delay="100">
               <h3 class="text-sm font-semibold text-zinc-500 uppercase tracking-wider mb-6">Stack</h3>
               <ul
-                class="flex flex-wrap justify-center sm:justify-start gap-x-6 gap-y-8 sm:gap-x-8 sm:gap-y-6 max-w-2xl sm:max-w-none mx-auto sm:mx-0"
+                class="flex flex-wrap justify-center sm:justify-start gap-x-5 gap-y-7 sm:gap-x-7 sm:gap-y-6 max-w-2xl sm:max-w-none mx-auto sm:mx-0 list-none m-0 p-0"
               >
-                <li class="flex w-[5.5rem] shrink-0 flex-col items-center gap-2 sm:w-[5.75rem]">
+                <li class="stack-item">
                   <span
                     class="stack-icon-shell flex items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50 shadow-[0_0_24px_rgba(6,182,212,0.08)]"
                   >
@@ -381,7 +391,7 @@
                   </span>
                   <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight">Python</span>
                 </li>
-                <li class="flex w-[5.5rem] shrink-0 flex-col items-center gap-2 sm:w-[5.75rem]">
+                <li class="stack-item">
                   <span
                     class="stack-icon-shell flex items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50"
                   >
@@ -389,7 +399,7 @@
                   </span>
                   <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight">Pandas</span>
                 </li>
-                <li class="flex w-[5.5rem] shrink-0 flex-col items-center gap-2 sm:w-[5.75rem]">
+                <li class="stack-item">
                   <span
                     class="stack-icon-shell flex items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50"
                   >
@@ -397,7 +407,7 @@
                   </span>
                   <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight">Git</span>
                 </li>
-                <li class="flex w-[5.5rem] shrink-0 flex-col items-center gap-2 sm:w-[5.75rem]">
+                <li class="stack-item">
                   <span
                     class="stack-icon-shell flex items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50"
                   >
@@ -405,7 +415,7 @@
                   </span>
                   <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight">Power BI</span>
                 </li>
-                <li class="flex w-[5.5rem] shrink-0 flex-col items-center gap-2 sm:w-[5.75rem]">
+                <li class="stack-item">
                   <span
                     class="stack-icon-shell flex items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50"
                   >
