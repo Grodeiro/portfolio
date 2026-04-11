@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "title": "Healthcare Readmission Risk",
+    "category": "Healthcare",
+    "tags": ["Python", "XGBoost", "Power BI", "SQL"],
+    "short_description": "Predictive model and executive dashboard to flag high-risk patient readmissions.",
+    "thumbnail_url": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80",
+    "dashboard_url": "https://public.tableau.com/views/SampleSuperstore/Superstore?:embed=y&:showVizHome=no",
+    "github_url": "https://github.com",
+    "demo_url": "https://public.tableau.com",
+    "problem": "Hospitals needed earlier visibility into which discharged patients were likely to return within 30 days, to target care-management outreach.",
+    "solution": "Built a gradient-boosted classifier on EHR-derived features, with SHAP-style feature summaries for clinicians. Published a governed semantic layer in SQL and a Power BI operational view for care coordinators.",
+    "results": "Pilot cohort showed ~18% lift in contact prioritization precision vs. rule-based lists; documentation and model cards handed off to the internal MLOps team.",
+    "full_text": "End-to-end analytics engagement: from raw extracts to a reproducible training pipeline (Python) and a stakeholder-facing dashboard. Emphasis on interpretability and safe deployment guardrails."
+  },
+  {
+    "id": 2,
+    "title": "Credit Risk & Portfolio Monitoring",
+    "category": "Finance",
+    "tags": ["R", "Tableau", "PostgreSQL", "Risk"],
+    "short_description": "Live portfolio health metrics with drill-down by segment and vintage.",
+    "thumbnail_url": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&q=80",
+    "dashboard_url": "https://public.tableau.com/views/SuperstoreDashboard_1/Superstore?:embed=y&:showVizHome=no",
+    "github_url": "https://github.com",
+    "demo_url": "https://public.tableau.com",
+    "problem": "Risk teams relied on static spreadsheets; leadership wanted a single source of truth with refreshable KPIs.",
+    "solution": "Modeled exposure and delinquency roll rates in the warehouse, exposed curated views to Tableau, and implemented row-level security by region.",
+    "results": "Cut reporting cycle time from days to hours; standardized definitions across finance and risk.",
+    "full_text": "Warehouse-first design with documented metrics layer. Dashboards emphasize cohort curves, vintage analysis, and early-warning indicators."
+  },
+  {
+    "id": 3,
+    "title": "NLP Support Ticket Triage",
+    "category": "AI",
+    "tags": ["Python", "Transformers", "FastAPI", "MLOps"],
+    "short_description": "Zero-shot and fine-tuned routing to reduce first-response time.",
+    "thumbnail_url": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80",
+    "dashboard_url": "https://www.wikipedia.org",
+    "github_url": "https://github.com",
+    "demo_url": "https://huggingface.co",
+    "problem": "High volume of heterogeneous support tickets caused slow routing and inconsistent SLA tracking.",
+    "solution": "Hybrid pipeline: embeddings + lightweight classifier, human-in-the-loop feedback loop, and REST API for the ticketing system.",
+    "results": "Automated routing accuracy exceeded baseline rules by double digits in A/B; reduced median time-to-queue by 27%.",
+    "full_text": "Covers data labeling strategy, evaluation harness, and monitoring for label drift. API documented with OpenAPI and deployed as containers."
+  },
+  {
+    "id": 4,
+    "title": "Retail Demand Forecasting",
+    "category": "Finance",
+    "tags": ["Python", "Prophet", "BigQuery", "Looker"],
+    "short_description": "Probabilistic forecasts feeding replenishment and promo planning.",
+    "thumbnail_url": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80",
+    "dashboard_url": "https://public.tableau.com/views/SampleSuperstore/Superstore?:embed=y&:showVizHome=no",
+    "github_url": "https://github.com",
+    "demo_url": "https://cloud.google.com/looker",
+    "problem": "Spoilage and stockouts fluctuated wildly across regions; planners distrusted point forecasts.",
+    "solution": "Hierarchical forecasting with uncertainty intervals, integrated with BigQuery and a Looker exploration layer for planners.",
+    "results": "Inventory holding cost down 9% YoY in pilot regions without increasing stockout rate.",
+    "full_text": "Details on feature engineering (calendar, weather proxies, promo flags), backtesting methodology, and adoption change management."
+  }
+]
