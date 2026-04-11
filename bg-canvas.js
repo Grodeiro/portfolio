@@ -13,9 +13,11 @@
     var my = 0.5;
     var targetMx = 0.5;
     var targetMy = 0.5;
+    var lastTime = 0;
 
     var particles = [];
     var PARTICLE_COUNT = 55;
+    var PARTICLE_MARGIN = 120;
 
     function resize() {
       w = window.innerWidth;
@@ -31,12 +33,15 @@
       particles.length = 0;
       for (var i = 0; i < PARTICLE_COUNT; i++) {
         particles.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
+          x: Math.random() * (w + PARTICLE_MARGIN * 2) - PARTICLE_MARGIN,
+          y: Math.random() * (h + PARTICLE_MARGIN * 2) - PARTICLE_MARGIN,
           r: Math.random() * 1.8 + 0.4,
-          vx: (Math.random() - 0.5) * 0.15,
-          vy: (Math.random() - 0.5) * 0.15,
+          vx: (Math.random() - 0.5) * 0.08,
+          vy: (Math.random() - 0.5) * 0.08,
           a: Math.random() * 0.35 + 0.08,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: Math.random() * 0.0007 + 0.00025,
+          swayAmount: Math.random() * 18 + 10,
         });
       }
     }
@@ -51,15 +56,17 @@
       targetMy = 0.5;
     }
 
-    function drawGrid(parallaxX, parallaxY) {
+    function drawGrid(parallaxX, parallaxY, now) {
       var spacing = 48;
-      var skewX = (parallaxX - 0.5) * 24;
-      var skewY = (parallaxY - 0.5) * 24;
+      var skewX = (parallaxX - 0.5) * 32;
+      var skewY = (parallaxY - 0.5) * 32;
+      var driftX = Math.sin(now * 0.00018) * 14;
+      var driftY = Math.cos(now * 0.00014) * 12;
       ctx.save();
       ctx.strokeStyle = "rgba(34, 211, 238, 0.06)";
       ctx.lineWidth = 1;
-      var offsetX = skewX + (Date.now() * 0.008) % spacing;
-      var offsetY = skewY + (Date.now() * 0.005) % spacing;
+      var offsetX = skewX + driftX;
+      var offsetY = skewY + driftY;
       for (var x = -spacing; x < w + spacing; x += spacing) {
         ctx.beginPath();
         ctx.moveTo(x + offsetX * 0.3, 0);
@@ -82,31 +89,73 @@
       ctx.restore();
     }
 
-    function tick() {
+    function edgeFade(x, y) {
+      var left = Math.min(1, Math.max(0, (x + PARTICLE_MARGIN) / PARTICLE_MARGIN));
+      var right = Math.min(1, Math.max(0, (w + PARTICLE_MARGIN - x) / PARTICLE_MARGIN));
+      var top = Math.min(1, Math.max(0, (y + PARTICLE_MARGIN) / PARTICLE_MARGIN));
+      var bottom = Math.min(1, Math.max(0, (h + PARTICLE_MARGIN - y) / PARTICLE_MARGIN));
+      return Math.min(left, right, top, bottom);
+    }
+
+    function respawnParticle(p) {
+      var side = Math.floor(Math.random() * 4);
+      if (side === 0) {
+        p.x = -PARTICLE_MARGIN;
+        p.y = Math.random() * (h + PARTICLE_MARGIN * 2) - PARTICLE_MARGIN;
+      } else if (side === 1) {
+        p.x = w + PARTICLE_MARGIN;
+        p.y = Math.random() * (h + PARTICLE_MARGIN * 2) - PARTICLE_MARGIN;
+      } else if (side === 2) {
+        p.x = Math.random() * (w + PARTICLE_MARGIN * 2) - PARTICLE_MARGIN;
+        p.y = -PARTICLE_MARGIN;
+      } else {
+        p.x = Math.random() * (w + PARTICLE_MARGIN * 2) - PARTICLE_MARGIN;
+        p.y = h + PARTICLE_MARGIN;
+      }
+      p.sway = Math.random() * Math.PI * 2;
+    }
+
+    function tick(now) {
+      if (!lastTime) lastTime = now;
+      var dt = Math.min((now - lastTime) / 16.6667, 2);
+      lastTime = now;
+
       mx += (targetMx - mx) * 0.04;
       my += (targetMy - my) * 0.04;
 
       ctx.clearRect(0, 0, w, h);
 
-      var gx = mx * 40 - 20;
-      var gy = my * 40 - 20;
-      drawGrid(mx, my);
+      var gx = mx * 54 - 27;
+      var gy = my * 54 - 27;
+      drawGrid(mx, my, now);
 
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
-        p.x += p.vx + gx * 0.002;
-        p.y += p.vy + gy * 0.002;
-        if (p.x < -10) p.x = w + 10;
-        if (p.x > w + 10) p.x = -10;
-        if (p.y < -10) p.y = h + 10;
-        if (p.y > h + 10) p.y = -10;
+        var swayX = Math.sin(now * p.swaySpeed + p.sway) * p.swayAmount;
+        var swayY = Math.cos(now * p.swaySpeed * 0.85 + p.sway) * p.swayAmount * 0.45;
+        p.x += (p.vx + gx * 0.0017) * dt;
+        p.y += (p.vy + gy * 0.0017) * dt;
 
-        var grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 8);
-        grad.addColorStop(0, "rgba(34, 211, 238, " + p.a + ")");
+        if (
+          p.x < -PARTICLE_MARGIN * 1.35 ||
+          p.x > w + PARTICLE_MARGIN * 1.35 ||
+          p.y < -PARTICLE_MARGIN * 1.35 ||
+          p.y > h + PARTICLE_MARGIN * 1.35
+        ) {
+          respawnParticle(p);
+        }
+
+        var drawX = p.x + swayX;
+        var drawY = p.y + swayY;
+        var alpha = p.a * edgeFade(drawX, drawY);
+        if (alpha <= 0.01) continue;
+
+        var grad = ctx.createRadialGradient(drawX, drawY, 0, drawX, drawY, p.r * 8);
+        grad.addColorStop(0, "rgba(34, 211, 238, " + alpha + ")");
         grad.addColorStop(1, "rgba(34, 211, 238, 0)");
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 8, 0, Math.PI * 2);
+        ctx.arc(drawX, drawY, p.r * 8, 0, Math.PI * 2);
         ctx.fill();
       }
 
