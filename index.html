@@ -113,13 +113,28 @@
           background: rgba(255, 255, 255, 0.06);
         }
       }
-      .stack-icon-img {
-        width: 2.25rem;
-        height: 2.25rem;
-        object-fit: contain;
+      .stack-icon-shell {
+        width: 4rem;
+        height: 4rem;
+        flex-shrink: 0;
       }
       @media (min-width: 640px) {
-        .stack-icon-img {
+        .stack-icon-shell {
+          width: 4.25rem;
+          height: 4.25rem;
+        }
+      }
+      .stack-icon-shell img {
+        width: 2.25rem;
+        height: 2.25rem;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        object-position: center;
+        display: block;
+      }
+      @media (min-width: 640px) {
+        .stack-icon-shell img {
           width: 2.5rem;
           height: 2.5rem;
         }
@@ -312,47 +327,47 @@
             <div data-aos="fade-up" data-aos-delay="100">
               <h3 class="text-sm font-semibold text-zinc-500 uppercase tracking-wider mb-6">Stack</h3>
               <ul
-                class="flex flex-wrap justify-center sm:justify-start gap-x-5 gap-y-8 sm:gap-x-6 sm:gap-y-6 max-w-lg sm:max-w-none mx-auto sm:mx-0"
+                class="flex flex-wrap justify-center sm:justify-start gap-x-6 gap-y-8 sm:gap-x-8 sm:gap-y-6 max-w-2xl sm:max-w-none mx-auto sm:mx-0"
               >
-                <li class="flex flex-col items-center gap-2 w-[30%] min-w-[5.25rem] max-w-[6rem] sm:w-auto sm:min-w-0 sm:max-w-none">
+                <li class="flex w-[5.5rem] shrink-0 flex-col items-center gap-2 sm:w-[5.75rem]">
                   <span
-                    class="flex h-[3.75rem] w-[3.75rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50 shadow-[0_0_24px_rgba(6,182,212,0.08)] p-2.5"
+                    class="stack-icon-shell flex items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50 shadow-[0_0_24px_rgba(6,182,212,0.08)]"
                   >
-                    <img src="assets/icons/python.svg" width="40" height="40" alt="" class="stack-icon-img" decoding="async" />
+                    <img src="assets/icons/python.svg" alt="" decoding="async" />
                   </span>
-                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight px-0.5">Python</span>
+                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight">Python</span>
                 </li>
-                <li class="flex flex-col items-center gap-2 w-[30%] min-w-[5.25rem] max-w-[6rem] sm:w-auto sm:min-w-0 sm:max-w-none">
+                <li class="flex w-[5.5rem] shrink-0 flex-col items-center gap-2 sm:w-[5.75rem]">
                   <span
-                    class="flex h-[3.75rem] w-[3.75rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50 p-2"
+                    class="stack-icon-shell flex items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50"
                   >
-                    <img src="assets/icons/pandas.svg" width="44" height="44" alt="" class="stack-icon-img scale-110" decoding="async" />
+                    <img src="assets/icons/pandas.svg" alt="" decoding="async" />
                   </span>
-                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight px-0.5">Pandas</span>
+                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight">Pandas</span>
                 </li>
-                <li class="flex flex-col items-center gap-2 w-[30%] min-w-[5.25rem] max-w-[6rem] sm:w-auto sm:min-w-0 sm:max-w-none">
+                <li class="flex w-[5.5rem] shrink-0 flex-col items-center gap-2 sm:w-[5.75rem]">
                   <span
-                    class="flex h-[3.75rem] w-[3.75rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50 p-2.5"
+                    class="stack-icon-shell flex items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50"
                   >
-                    <img src="assets/icons/git.svg" width="40" height="40" alt="" class="stack-icon-img" decoding="async" />
+                    <img src="assets/icons/git.svg" alt="" decoding="async" />
                   </span>
-                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight px-0.5">Git</span>
+                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight">Git</span>
                 </li>
-                <li class="flex flex-col items-center gap-2 w-[30%] min-w-[5.25rem] max-w-[6rem] sm:w-auto sm:min-w-0 sm:max-w-none">
+                <li class="flex w-[5.5rem] shrink-0 flex-col items-center gap-2 sm:w-[5.75rem]">
                   <span
-                    class="flex h-[3.75rem] w-[3.75rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50 p-1.5"
+                    class="stack-icon-shell flex items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50"
                   >
-                    <img src="assets/icons/powerbi.svg" width="40" height="40" alt="" class="stack-icon-img" decoding="async" />
+                    <img src="assets/icons/powerbi.svg" alt="" decoding="async" />
                   </span>
-                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight px-0.5">Power BI</span>
+                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight">Power BI</span>
                 </li>
-                <li class="flex flex-col items-center gap-2 w-[30%] min-w-[5.25rem] max-w-[6rem] sm:w-auto sm:min-w-0 sm:max-w-none">
+                <li class="flex w-[5.5rem] shrink-0 flex-col items-center gap-2 sm:w-[5.75rem]">
                   <span
-                    class="flex h-[3.75rem] w-[3.75rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50 p-1.5"
+                    class="stack-icon-shell flex items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50"
                   >
-                    <img src="assets/icons/excel.svg" width="40" height="40" alt="" class="stack-icon-img" decoding="async" />
+                    <img src="assets/icons/excel.svg" alt="" decoding="async" />
                   </span>
-                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight px-0.5">Excel</span>
+                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight">Excel</span>
                 </li>
               </ul>
             </div>
@@ -398,57 +413,61 @@
           <div class="max-w-6xl mx-auto text-center px-1" data-aos="zoom-in">
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">Contact</h2>
             <p class="mt-3 text-zinc-400 text-sm max-w-md mx-auto leading-relaxed">
-              Tap an icon to connect. LinkedIn and GitHub open in a new tab.
+              Três atalhos iguais: toque no ícone para email, LinkedIn ou GitHub.
             </p>
-            <ul class="mt-10 sm:mt-12 flex flex-col items-center gap-10 sm:flex-row sm:flex-wrap sm:justify-center sm:items-center sm:gap-x-10 md:gap-x-14 sm:gap-y-6">
-              <li class="w-full max-w-[17.5rem] sm:max-w-none sm:w-auto">
+            <ul
+              class="mt-10 sm:mt-12 flex flex-row flex-wrap items-center justify-center gap-8 sm:gap-12 md:gap-14 list-none m-0 p-0"
+            >
+              <li class="flex justify-center p-0 m-0">
                 <a
                   href="mailto:guilhermerodeiro@gmail.com"
-                  class="group flex flex-col items-center gap-4 rounded-2xl px-4 py-5 sm:py-4 border border-white/[0.08] bg-zinc-900/30 hover:border-cyan-500/30 hover:bg-zinc-900/45 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                  class="contact-icon-btn flex h-[4.25rem] w-[4.25rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/60 p-3 hover:border-cyan-500/45 hover:bg-cyan-500/10 hover:shadow-[0_0_28px_rgba(6,182,212,0.2)] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                  aria-label="Enviar email para guilhermerodeiro@gmail.com"
                 >
-                  <span
-                    class="flex h-[4.25rem] w-[4.25rem] sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/60 text-cyan-400 group-hover:border-cyan-500/40 group-hover:bg-cyan-500/10 group-hover:shadow-[0_0_28px_rgba(6,182,212,0.2)] transition"
-                  >
-                    <svg class="w-9 h-9 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1.5"
-                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                      />
-                    </svg>
-                  </span>
-                  <div class="text-center w-full min-w-0">
-                    <span class="sr-only">Email: </span>
-                    <span
-                      class="block text-sm sm:text-base font-medium text-zinc-200 tracking-tight"
-                      style="word-break: keep-all"
-                      >guilhermerodeiro</span
-                    >
-                    <span class="block text-sm sm:text-base font-medium text-cyan-400/95 mt-0.5">@gmail.com</span>
-                  </div>
+                  <img
+                    src="assets/icons/email.svg"
+                    alt=""
+                    width="36"
+                    height="36"
+                    class="h-9 w-9 sm:h-8 sm:w-8 object-contain pointer-events-none"
+                    decoding="async"
+                  />
                 </a>
               </li>
-              <li class="flex justify-center">
+              <li class="flex justify-center p-0 m-0">
                 <a
                   href="https://www.linkedin.com/in/guilhermerodeiro"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex h-[4.25rem] w-[4.25rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/60 hover:border-[#0A66C2]/55 hover:bg-[#0A66C2]/12 hover:shadow-[0_0_24px_rgba(10,102,194,0.2)] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 p-3"
-                  aria-label="LinkedIn — open profile"
+                  class="contact-icon-btn flex h-[4.25rem] w-[4.25rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/60 p-3 hover:border-[#0A66C2]/55 hover:bg-[#0A66C2]/12 hover:shadow-[0_0_24px_rgba(10,102,194,0.2)] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                  aria-label="LinkedIn — abrir perfil"
                 >
-                  <img src="assets/icons/linkedin.svg" width="36" height="36" alt="" class="w-9 h-9 sm:w-8 sm:h-8" decoding="async" />
+                  <img
+                    src="assets/icons/linkedin.svg"
+                    alt=""
+                    width="36"
+                    height="36"
+                    class="h-9 w-9 sm:h-8 sm:w-8 object-contain pointer-events-none"
+                    decoding="async"
+                  />
                 </a>
               </li>
-              <li class="flex justify-center">
+              <li class="flex justify-center p-0 m-0">
                 <a
                   href="https://github.com/Grodeiro"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex h-[4.25rem] w-[4.25rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/60 hover:border-white/30 hover:bg-white/[0.06] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 p-3"
-                  aria-label="GitHub — open profile"
+                  class="contact-icon-btn flex h-[4.25rem] w-[4.25rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/60 p-3 hover:border-white/30 hover:bg-white/[0.06] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                  aria-label="GitHub — abrir perfil"
                 >
-                  <img src="assets/icons/github.svg" width="36" height="36" alt="" class="w-9 h-9 sm:w-8 sm:h-8" decoding="async" />
+                  <img
+                    src="assets/icons/github.svg"
+                    alt=""
+                    width="36"
+                    height="36"
+                    class="h-9 w-9 sm:h-8 sm:w-8 object-contain pointer-events-none"
+                    decoding="async"
+                  />
                 </a>
               </li>
             </ul>
