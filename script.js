@@ -61,7 +61,7 @@
           const active = c === activeCategory;
           return `<button type="button" data-cat="${escapeHtml(
             c
-          )}" class="filter-chip px-4 py-2 rounded-full text-sm font-medium border transition ${
+          )}" class="filter-chip shrink-0 px-4 py-2 rounded-full text-sm font-medium border transition ${
             active
               ? "border-cyan-400/80 bg-cyan-500/15 text-cyan-200 shadow-[0_0_20px_rgba(34,211,238,0.25)]"
               : "border-white/10 bg-white/5 text-zinc-400 hover:border-white/20 hover:text-zinc-200"

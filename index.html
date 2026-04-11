@@ -68,6 +68,62 @@
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
       }
+      #nav-menu {
+        display: none;
+      }
+      @media (min-width: 640px) {
+        #nav-menu {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: 2rem;
+          position: static;
+          margin: 0;
+          padding: 0;
+          border: none;
+          background: transparent;
+          box-shadow: none;
+        }
+        #nav-toggle {
+          display: none;
+        }
+      }
+      @media (max-width: 639.98px) {
+        #site-header[data-menu-open="true"] #nav-menu {
+          display: flex;
+          flex-direction: column;
+          gap: 0.35rem;
+          position: absolute;
+          top: 100%;
+          left: 0.75rem;
+          right: 0.75rem;
+          margin-top: 0.5rem;
+          padding: 0.75rem;
+          border-radius: 0.75rem;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          background: rgba(9, 9, 11, 0.96);
+          backdrop-filter: blur(14px);
+          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+        #site-header[data-menu-open="true"] #nav-menu a {
+          padding: 0.65rem 0.75rem;
+          border-radius: 0.5rem;
+        }
+        #site-header[data-menu-open="true"] #nav-menu a:active {
+          background: rgba(255, 255, 255, 0.06);
+        }
+      }
+      .stack-icon-img {
+        width: 2.25rem;
+        height: 2.25rem;
+        object-fit: contain;
+      }
+      @media (min-width: 640px) {
+        .stack-icon-img {
+          width: 2.5rem;
+          height: 2.5rem;
+        }
+      }
     </style>
   </head>
   <body data-page="index" class="text-zinc-300 antialiased min-h-screen">
@@ -86,23 +142,41 @@
       <header
         class="fixed top-0 inset-x-0 z-50 border-b border-white/[0.06] nav-blur bg-zinc-950/65"
         id="site-header"
+        data-menu-open="false"
       >
-        <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
-          <a href="#" class="font-display font-bold text-white tracking-tight text-lg hover:text-cyan-300 transition"
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-14 sm:h-16 relative">
+          <a
+            href="#"
+            class="font-display font-bold text-white tracking-tight text-base sm:text-lg hover:text-cyan-300 transition shrink-0 min-w-0 pr-2"
             >G. Rodeiro</a
           >
-          <ul class="flex items-center gap-6 sm:gap-8 text-sm font-medium">
+          <button
+            type="button"
+            id="nav-toggle"
+            class="sm:hidden p-2.5 rounded-xl border border-white/10 text-zinc-200 hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+            aria-label="Open menu"
+          >
+            <svg class="w-6 h-6 menu-icon-open" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg class="w-6 h-6 menu-icon-close hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+          <ul id="nav-menu" class="text-sm font-medium list-none m-0">
             <li>
-              <a href="#about" class="text-zinc-400 hover:text-white transition">About</a>
+              <a href="#about" class="nav-link text-zinc-400 hover:text-white transition block sm:inline">About</a>
             </li>
             <li>
-              <a href="#academic" class="text-zinc-400 hover:text-white transition">Academic</a>
+              <a href="#academic" class="nav-link text-zinc-400 hover:text-white transition block sm:inline">Academic</a>
             </li>
             <li>
-              <a href="#projects" class="text-zinc-400 hover:text-white transition">Projects</a>
+              <a href="#projects" class="nav-link text-zinc-400 hover:text-white transition block sm:inline">Projects</a>
             </li>
             <li>
-              <a href="#contact" class="text-zinc-400 hover:text-white transition">Contact</a>
+              <a href="#contact" class="nav-link text-zinc-400 hover:text-white transition block sm:inline">Contact</a>
             </li>
           </ul>
         </nav>
@@ -110,35 +184,35 @@
 
       <main>
         <section
-          class="relative min-h-[92vh] flex flex-col justify-center px-4 sm:px-6 pt-24 pb-16 max-w-6xl mx-auto"
+          class="relative min-h-[88vh] sm:min-h-[92vh] flex flex-col justify-center px-4 sm:px-6 pt-20 sm:pt-24 pb-12 sm:pb-16 max-w-6xl mx-auto"
         >
-          <div class="hero-inner max-w-3xl">
-            <p id="hero-greeting" class="text-lg sm:text-xl text-zinc-400 font-medium min-h-[1.75rem] sm:min-h-[2rem]">
+          <div class="hero-inner max-w-3xl w-full">
+            <p id="hero-greeting" class="text-base sm:text-lg md:text-xl text-zinc-400 font-medium min-h-[1.5rem] sm:min-h-[2rem]">
               <span id="hero-typewriter" class="text-zinc-300"></span
               ><span id="hero-caret" class="text-cyan-400 font-light inline-block w-2 animate-pulse">|</span>
             </p>
             <h1
               id="hero-name"
-              class="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-[1.08] tracking-tight mt-4"
+              class="font-display text-[clamp(1.85rem,6vw,4.5rem)] sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-[1.08] tracking-tight mt-3 sm:mt-4"
             >
               Guilherme Rodeiro
             </h1>
             <p id="hero-roles" class="mt-4 text-base sm:text-lg text-cyan-400/95 font-medium tracking-wide">
               Data Scientist &amp; Analytics
             </p>
-            <p id="hero-tagline" class="mt-8 text-lg text-zinc-400 max-w-xl leading-relaxed">
+            <p id="hero-tagline" class="mt-6 sm:mt-8 text-base sm:text-lg text-zinc-400 max-w-xl leading-relaxed">
               Multidisciplinary profile bridging business strategy and data-driven delivery — from dashboards to models
               and automation.
             </p>
-            <div id="hero-cta" class="mt-10 flex flex-wrap gap-4">
+            <div id="hero-cta" class="mt-8 sm:mt-10 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 w-full sm:w-auto">
               <a
                 href="#projects"
-                class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-cyan-500 text-zinc-950 font-semibold text-sm hover:bg-cyan-400 transition shadow-[0_0_32px_rgba(6,182,212,0.35)]"
+                class="inline-flex items-center justify-center px-5 sm:px-6 py-3 rounded-xl bg-cyan-500 text-zinc-950 font-semibold text-sm hover:bg-cyan-400 transition shadow-[0_0_32px_rgba(6,182,212,0.35)] w-full sm:w-auto text-center"
                 >View projects</a
               >
               <a
                 href="#contact"
-                class="inline-flex items-center justify-center px-6 py-3 rounded-xl border border-white/15 text-white font-medium text-sm hover:bg-white/5 transition"
+                class="inline-flex items-center justify-center px-5 sm:px-6 py-3 rounded-xl border border-white/15 text-white font-medium text-sm hover:bg-white/5 transition w-full sm:w-auto text-center"
                 >Get in touch</a
               >
             </div>
@@ -151,7 +225,7 @@
           </div>
         </section>
 
-        <section id="about" class="px-4 sm:px-6 py-24 border-t border-white/[0.06]">
+        <section id="about" class="px-4 sm:px-6 py-16 sm:py-24 border-t border-white/[0.06]">
           <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             <div data-aos="fade-right">
               <h2 class="font-display text-3xl font-bold text-white tracking-tight">About me</h2>
@@ -197,7 +271,7 @@
           </div>
         </section>
 
-        <section id="academic" class="px-4 sm:px-6 py-24 border-t border-white/[0.06]">
+        <section id="academic" class="px-4 sm:px-6 py-16 sm:py-24 border-t border-white/[0.06]">
           <div class="max-w-6xl mx-auto">
             <div class="mb-12" data-aos="fade-up">
               <h2 class="font-display text-3xl font-bold text-white tracking-tight">Academic background &amp; stack</h2>
@@ -237,77 +311,55 @@
 
             <div data-aos="fade-up" data-aos-delay="100">
               <h3 class="text-sm font-semibold text-zinc-500 uppercase tracking-wider mb-6">Stack</h3>
-              <ul class="flex flex-wrap gap-4 sm:gap-6">
-                <li class="flex flex-col items-center gap-2 w-[72px] sm:w-20">
+              <ul
+                class="flex flex-wrap justify-center sm:justify-start gap-x-5 gap-y-8 sm:gap-x-6 sm:gap-y-6 max-w-lg sm:max-w-none mx-auto sm:mx-0"
+              >
+                <li class="flex flex-col items-center gap-2 w-[30%] min-w-[5.25rem] max-w-[6rem] sm:w-auto sm:min-w-0 sm:max-w-none">
                   <span
-                    class="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50 shadow-[0_0_24px_rgba(6,182,212,0.08)]"
+                    class="flex h-[3.75rem] w-[3.75rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50 shadow-[0_0_24px_rgba(6,182,212,0.08)] p-2.5"
                   >
-                    <img
-                      src="https://cdn.simpleicons.org/python/22d3ee"
-                      width="32"
-                      height="32"
-                      alt=""
-                      class="opacity-90"
-                    />
+                    <img src="assets/icons/python.svg" width="40" height="40" alt="" class="stack-icon-img" decoding="async" />
                   </span>
-                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight">Python</span>
+                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight px-0.5">Python</span>
                 </li>
-                <li class="flex flex-col items-center gap-2 w-[72px] sm:w-20">
+                <li class="flex flex-col items-center gap-2 w-[30%] min-w-[5.25rem] max-w-[6rem] sm:w-auto sm:min-w-0 sm:max-w-none">
                   <span
-                    class="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50"
+                    class="flex h-[3.75rem] w-[3.75rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50 p-2"
                   >
-                    <img
-                      src="https://cdn.simpleicons.org/pandas/130754"
-                      width="32"
-                      height="32"
-                      alt=""
-                      class="opacity-90"
-                    />
+                    <img src="assets/icons/pandas.svg" width="44" height="44" alt="" class="stack-icon-img scale-110" decoding="async" />
                   </span>
-                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight">Pandas</span>
+                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight px-0.5">Pandas</span>
                 </li>
-                <li class="flex flex-col items-center gap-2 w-[72px] sm:w-20">
+                <li class="flex flex-col items-center gap-2 w-[30%] min-w-[5.25rem] max-w-[6rem] sm:w-auto sm:min-w-0 sm:max-w-none">
                   <span
-                    class="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50"
+                    class="flex h-[3.75rem] w-[3.75rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50 p-2.5"
                   >
-                    <img src="https://cdn.simpleicons.org/git/f97316" width="32" height="32" alt="" class="opacity-90" />
+                    <img src="assets/icons/git.svg" width="40" height="40" alt="" class="stack-icon-img" decoding="async" />
                   </span>
-                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight">Git</span>
+                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight px-0.5">Git</span>
                 </li>
-                <li class="flex flex-col items-center gap-2 w-[72px] sm:w-20">
+                <li class="flex flex-col items-center gap-2 w-[30%] min-w-[5.25rem] max-w-[6rem] sm:w-auto sm:min-w-0 sm:max-w-none">
                   <span
-                    class="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50"
+                    class="flex h-[3.75rem] w-[3.75rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50 p-1.5"
                   >
-                    <img
-                      src="https://cdn.simpleicons.org/powerbi/f2c811"
-                      width="32"
-                      height="32"
-                      alt=""
-                      class="opacity-90"
-                    />
+                    <img src="assets/icons/powerbi.svg" width="40" height="40" alt="" class="stack-icon-img" decoding="async" />
                   </span>
-                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight">Power BI</span>
+                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight px-0.5">Power BI</span>
                 </li>
-                <li class="flex flex-col items-center gap-2 w-[72px] sm:w-20">
+                <li class="flex flex-col items-center gap-2 w-[30%] min-w-[5.25rem] max-w-[6rem] sm:w-auto sm:min-w-0 sm:max-w-none">
                   <span
-                    class="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50"
+                    class="flex h-[3.75rem] w-[3.75rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/50 p-1.5"
                   >
-                    <img
-                      src="https://cdn.simpleicons.org/microsoftexcel/217346"
-                      width="32"
-                      height="32"
-                      alt=""
-                      class="opacity-90"
-                    />
+                    <img src="assets/icons/excel.svg" width="40" height="40" alt="" class="stack-icon-img" decoding="async" />
                   </span>
-                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight">Excel</span>
+                  <span class="text-[11px] sm:text-xs text-zinc-400 text-center leading-tight px-0.5">Excel</span>
                 </li>
               </ul>
             </div>
           </div>
         </section>
 
-        <section id="projects" class="px-4 sm:px-6 py-24 border-t border-white/[0.06]">
+        <section id="projects" class="px-4 sm:px-6 py-16 sm:py-24 border-t border-white/[0.06]">
           <div class="max-w-6xl mx-auto">
             <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-10" data-aos="fade-up">
               <div>
@@ -321,7 +373,7 @@
 
             <div
               id="filter-chips"
-              class="flex flex-wrap gap-2 mb-10 min-h-[40px]"
+              class="flex flex-wrap gap-2 mb-10 min-h-[40px] max-w-full overflow-x-auto pb-1 sm:pb-0 sm:overflow-visible [-webkit-overflow-scrolling:touch]"
               data-aos="fade-up"
               data-aos-delay="50"
             ></div>
@@ -342,20 +394,22 @@
           </div>
         </section>
 
-        <section id="contact" class="px-4 sm:px-6 py-24 border-t border-white/[0.06]">
-          <div class="max-w-6xl mx-auto text-center" data-aos="zoom-in">
-            <h2 class="font-display text-3xl font-bold text-white tracking-tight">Contact</h2>
-            <p class="mt-3 text-zinc-400 text-sm max-w-md mx-auto">Click an icon to open the channel.</p>
-            <ul class="mt-12 flex flex-wrap justify-center gap-10 sm:gap-14">
-              <li>
+        <section id="contact" class="px-4 sm:px-6 py-16 sm:py-24 border-t border-white/[0.06]">
+          <div class="max-w-6xl mx-auto text-center px-1" data-aos="zoom-in">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">Contact</h2>
+            <p class="mt-3 text-zinc-400 text-sm max-w-md mx-auto leading-relaxed">
+              Tap an icon to connect. LinkedIn and GitHub open in a new tab.
+            </p>
+            <ul class="mt-10 sm:mt-12 flex flex-col items-center gap-10 sm:flex-row sm:flex-wrap sm:justify-center sm:items-center sm:gap-x-10 md:gap-x-14 sm:gap-y-6">
+              <li class="w-full max-w-[17.5rem] sm:max-w-none sm:w-auto">
                 <a
                   href="mailto:guilhermerodeiro@gmail.com"
-                  class="group flex flex-col items-center gap-3 w-36 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-xl"
+                  class="group flex flex-col items-center gap-4 rounded-2xl px-4 py-5 sm:py-4 border border-white/[0.08] bg-zinc-900/30 hover:border-cyan-500/30 hover:bg-zinc-900/45 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                 >
                   <span
-                    class="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/60 text-cyan-400 group-hover:border-cyan-500/40 group-hover:bg-cyan-500/10 group-hover:shadow-[0_0_28px_rgba(6,182,212,0.2)] transition"
+                    class="flex h-[4.25rem] w-[4.25rem] sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/60 text-cyan-400 group-hover:border-cyan-500/40 group-hover:bg-cyan-500/10 group-hover:shadow-[0_0_28px_rgba(6,182,212,0.2)] transition"
                   >
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg class="w-9 h-9 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path
                         stroke-linecap="round"
                         stroke-linejoin="round"
@@ -364,49 +418,37 @@
                       />
                     </svg>
                   </span>
-                  <span class="text-xs text-zinc-500 group-hover:text-zinc-300 transition break-all px-1"
-                    >guilhermerodeiro@gmail.com</span
-                  >
+                  <div class="text-center w-full min-w-0">
+                    <span class="sr-only">Email: </span>
+                    <span
+                      class="block text-sm sm:text-base font-medium text-zinc-200 tracking-tight"
+                      style="word-break: keep-all"
+                      >guilhermerodeiro</span
+                    >
+                    <span class="block text-sm sm:text-base font-medium text-cyan-400/95 mt-0.5">@gmail.com</span>
+                  </div>
                 </a>
               </li>
-              <li>
+              <li class="flex justify-center">
                 <a
                   href="https://www.linkedin.com/in/guilhermerodeiro"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="group flex flex-col items-center gap-3 w-36 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-xl"
+                  class="flex h-[4.25rem] w-[4.25rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/60 hover:border-[#0A66C2]/55 hover:bg-[#0A66C2]/12 hover:shadow-[0_0_24px_rgba(10,102,194,0.2)] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 p-3"
+                  aria-label="LinkedIn — open profile"
                 >
-                  <span
-                    class="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/60 group-hover:border-[#0A66C2]/50 group-hover:bg-[#0A66C2]/15 transition"
-                  >
-                    <img
-                      src="https://cdn.simpleicons.org/linkedin/0A66C2"
-                      width="32"
-                      height="32"
-                      alt=""
-                      class="opacity-95"
-                    />
-                  </span>
-                  <span class="text-xs text-zinc-500 group-hover:text-zinc-300 transition text-center leading-tight"
-                    >linkedin.com/in/guilhermerodeiro</span
-                  >
+                  <img src="assets/icons/linkedin.svg" width="36" height="36" alt="" class="w-9 h-9 sm:w-8 sm:h-8" decoding="async" />
                 </a>
               </li>
-              <li>
+              <li class="flex justify-center">
                 <a
                   href="https://github.com/Grodeiro"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="group flex flex-col items-center gap-3 w-36 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-xl"
+                  class="flex h-[4.25rem] w-[4.25rem] sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/60 hover:border-white/30 hover:bg-white/[0.06] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 p-3"
+                  aria-label="GitHub — open profile"
                 >
-                  <span
-                    class="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900/60 group-hover:border-white/25 group-hover:bg-white/5 transition"
-                  >
-                    <img src="https://cdn.simpleicons.org/github/ffffff" width="32" height="32" alt="" class="opacity-95" />
-                  </span>
-                  <span class="text-xs text-zinc-500 group-hover:text-zinc-300 transition text-center leading-tight"
-                    >github.com/Grodeiro</span
-                  >
+                  <img src="assets/icons/github.svg" width="36" height="36" alt="" class="w-9 h-9 sm:w-8 sm:h-8" decoding="async" />
                 </a>
               </li>
             </ul>
@@ -414,7 +456,7 @@
         </section>
       </main>
 
-      <footer class="border-t border-white/[0.06] py-10 px-4 text-center text-zinc-600 text-sm">
+      <footer class="border-t border-white/[0.06] py-8 sm:py-10 px-4 text-center text-zinc-600 text-xs sm:text-sm leading-relaxed">
         <p>Guilherme Rodeiro · GitHub Pages · Tailwind · Vanilla JS</p>
       </footer>
     </div>
@@ -467,6 +509,35 @@
         }
 
         window.setTimeout(typeStep, 260);
+      })();
+
+      (function initMobileNav() {
+        var hdr = document.getElementById("site-header");
+        var btn = document.getElementById("nav-toggle");
+        var menu = document.getElementById("nav-menu");
+        if (!hdr || !btn || !menu) return;
+        var openIcon = btn.querySelector(".menu-icon-open");
+        var closeIcon = btn.querySelector(".menu-icon-close");
+        function setOpen(open) {
+          hdr.setAttribute("data-menu-open", open ? "true" : "false");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+          if (openIcon && closeIcon) {
+            openIcon.classList.toggle("hidden", open);
+            closeIcon.classList.toggle("hidden", !open);
+          }
+        }
+        btn.addEventListener("click", function () {
+          setOpen(hdr.getAttribute("data-menu-open") !== "true");
+        });
+        menu.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            setOpen(false);
+          });
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth >= 640) setOpen(false);
+        });
       })();
     </script>
   </body>
