@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Excel">
+  <defs>
+    <linearGradient id="excelG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#21a366"/>
+      <stop offset="100%" stop-color="#107c41"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="url(#excelG)"/>
+  <path
+    fill="#fff"
+    fill-opacity=".22"
+    d="M8 8h7v7H8V8zm9 0h7v7h-7V8zM8 17h7v7H8v-7zm9 0h7v7h-7v-7z"
+  />
+  <path
+    stroke="#fff"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    d="M11 11l10 10M21 11L11 21"
+  />
+</svg>
